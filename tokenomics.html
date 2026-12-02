@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX Tokenomics | Empire Wealth</title>
+    <style>
+        :root { --navy: #2c3e50; --gold: #f1c40f; --green: #27ae60; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: white; margin: 0; padding: 20px; }
+        header { text-align: center; padding: 40px 0; border-bottom: 1px solid #334155; }
+        .token-symbol { font-size: 4rem; color: var(--gold); font-weight: bold; text-shadow: 0 0 20px rgba(241, 196, 15, 0.4); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 40px; }
+        .card { background: #1e293b; padding: 30px; border-radius: 15px; border: 1px solid #334155; text-align: center; }
+        .card h3 { color: var(--gold); margin-top: 0; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        .card p { font-size: 1.8rem; font-weight: bold; margin: 10px 0; }
+        .mission { max-width: 800px; margin: 40px auto; line-height: 1.8; text-align: center; color: #94a3b8; }
+        .btn-home { display: inline-block; margin-top: 30px; color: var(--gold); text-decoration: none; font-weight: bold; border: 1px solid var(--gold); padding: 10px 25px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="token-symbol">APX</div>
+        <h1>Apex Global Tokenomics</h1>
+        <p>The Fuel for Global Triumph</p>
+    </header>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Total Supply</h3>
+            <p>{{ info.total_supply }}</p>
+        </div>
+        <div class="card">
+            <h3>Market Status</h3>
+            <p style="color: var(--green);">{{ info.current_status }} ↑</p>
+        </div>
+        <div class="card">
+            <h3>Launch Valuation</h3>
+            <p>{{ info.launch_price }}</p>
+        </div>
+    </div>
+
+    <div class="mission">
+        <h2>The Apex Utility</h2>
+        <p>The APEX Token is built on our decentralized ledger to provide instant, secure global transactions. As our network grows through mining and real-world logistics adoption, the scarcity and demand of APX are engineered for a perpetual surge.</p>
+    </div>
+
+    <div style="text-align: center;">
+        <a href="/" class="btn-home">Return to Command Center</a>
+    </div>
+
+</body>
+</html>

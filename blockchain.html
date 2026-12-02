@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX GLOBAL | Decentralized Ledger</title>
+    <style>
+        :root { --navy: #2c3e50; --gold: #f1c40f; --green: #27ae60; --white: #ffffff; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f2f5; margin: 0; padding: 0; color: var(--navy); }
+
+        /* Empire Header */
+        header { background: var(--navy); color: var(--white); padding: 20px; text-align: center; border-bottom: 4px solid var(--gold); }
+        header h1 { margin: 0; letter-spacing: 2px; text-transform: uppercase; font-size: 1.5rem; }
+
+        /* Stats Dashboard */
+        .dashboard { display: flex; justify-content: center; gap: 20px; padding: 20px; flex-wrap: wrap; }
+        .stat-card { background: var(--white); padding: 15px 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-top: 3px solid var(--gold); text-align: center; min-width: 120px; }
+        .stat-card span { display: block; font-size: 0.8rem; color: #7f8c8d; text-transform: uppercase; }
+        .stat-card strong { font-size: 1.4rem; color: var(--navy); }
+
+        /* Mining Section */
+        .action-area { text-align: center; padding: 20px; }
+        .mine-btn { background: var(--green); color: white; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4); transition: 0.3s; display: inline-block; border: none; }
+        .mine-btn:hover { background: #219150; transform: translateY(-2px); }
+
+        /* The Blocks */
+        .ledger-container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .block-card { background: var(--white); border-radius: 12px; padding: 20px; margin-bottom: 20px; border-left: 8px solid var(--navy); position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .block-id { background: var(--navy); color: var(--gold); padding: 5px 12px; border-radius: 5px; font-size: 0.9rem; font-weight: bold; position: absolute; top: -10px; left: 20px; }
+        .timestamp { font-size: 0.85rem; color: #95a5a6; margin-bottom: 10px; }
+        .hash-label { font-size: 0.75rem; color: #7f8c8d; text-transform: uppercase; margin-top: 10px; display: block; }
+        .hash-value { font-family: 'Courier New', monospace; font-size: 0.8rem; color: #e74c3c; word-break: break-all; background: #fdf2f2; padding: 8px; border-radius: 4px; display: block; }
+
+        .footer-nav { text-align: center; padding: 40px; }
+        .footer-nav a { color: var(--navy); text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Apex Global Empire</h1>
+        <p style="margin: 5px 0 0; font-size: 0.8rem; opacity: 0.8;">Global Decentralized Infrastructure</p>
+    </header>
+
+    <div class="dashboard">
+        <div class="stat-card">
+            <span>Network Status</span>
+            <strong style="color: var(--green);">● Active</strong>
+        </div>
+        <div class="stat-card">
+            <span>Total Blocks</span>
+            <strong>{{ chain|length }}</strong>
+        </div>
+        <div class="stat-card">
+            <span>Security Level</span>
+            <strong>SHA-256</strong>
+        </div>
+    </div>
+
+    <div class="action-area">
+        <a href="/mine_block" class="mine-btn">⛏️ Mine New Block</a>
+    </div>
+
+    <div class="ledger-container">
+        {% for block in chain|reverse %}
+        <div class="block-card">
+            <div class="block-id">BLOCK #{{ block.index }}</div>
+            <p class="timestamp">Validated at: {{ block.timestamp }}</p>
+            <p><strong>Proof of Work:</strong> <span style="color: var(--green);">{{ block.proof }}</span></p>
+
+            <span class="hash-label">Previous Hash Connection</span>
+            <span class="hash-value">{{ block.previous_hash }}</span>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="footer-nav">
+        <a href="/">← Return to Main Command Center</a>
+    </div>
+
+</body>
+</html>

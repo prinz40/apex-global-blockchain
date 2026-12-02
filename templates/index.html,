@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Global Market Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { background: #0d1117; color: white; font-family: sans-serif; padding: 20px; text-align: center; }
+        .card { background: #161b22; padding: 25px; border-radius: 15px; border: 1px solid #30363d; max-width: 400px; margin: auto; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+        .balance { color: #3fb950; font-size: 3em; font-weight: bold; margin: 15px 0; }
+        input { width: 90%; padding: 12px; margin: 10px 0; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 8px; }
+        button { width: 100%; padding: 15px; background: #238636; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Web3 Wallet</h2>
+        <p>Master_Developer</p>
+        <div class="balance" id="bal">--</div>
+        <hr style="border: 0.5px solid #30363d;">
+        <h3>Market Trade</h3>
+        <input type="text" id="rec" placeholder="Recipient (e.g. Calebson)">
+        <input type="number" id="amt" placeholder="Amount">
+        <button onclick="trade()">Execute Transaction</button>
+    </div>
+
+    <script>
+        async function getBal() {
+            const res = await fetch('/balance/Master_Developer');
+            const data = await res.json();
+            document.getElementById('bal').innerText = data.total_balance + " Units";
+        }
+        async function trade() {
+            const recipient = document.getElementById('rec').value;
+            const amount = document.getElementById('amt').value;
+            const res = await fetch('/transactions/new', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({sender: "Master_Developer", recipient: recipient, amount: amount})
+            });
+            const out = await res.json();
+            alert(out.message);
+            getBal();
+        }
+        getBal();
+    </script>
+</body>
+</html>

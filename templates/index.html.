@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Global Chain | Web3 Node</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { background: #0d1117; color: white; font-family: sans-serif; padding: 20px; text-align: center; }
+        .card { background: #161b22; padding: 20px; border-radius: 15px; border: 1px solid #30363d; max-width: 450px; margin: auto; box-shadow: 0 8px 24px rgba(0,0,0,0.5); margin-bottom: 20px; }
+        .balance { color: #3fb950; font-size: 2.5em; font-weight: bold; margin: 10px 0; }
+        input { width: 90%; padding: 12px; margin: 8px 0; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 8px; }
+        button { width: 100%; padding: 12px; background: #238636; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .node-btn { background: #2188ff; }
+        #feed { text-align: left; max-height: 150px; overflow-y: auto; font-size: 0.8em; color: #8b949e; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Global Wallet</h2>
+        <div class="balance" id="bal">--</div>
+        <p style="font-size: 0.8em; color: #8b949e;">Node IP: 100.82.219.165</p>
+    </div>
+
+    <div class="card">
+        <h3 style="color: #58a6ff;">Network Connector (P2P)</h3>
+        <input type="text" id="nodeIp" placeholder="Peer IP (e.g. 192.168.1.5:5000)">
+        <button class="node-btn" onclick="addNode()">Connect to Peer</button>
+        <button class="node-btn" style="background:#6e7681;" onclick="syncChain()">Sync Global Ledger</button>
+    </div>
+
+    <div class="card">
+        <h3 style="color: #238636;">Market Trade</h3>
+        <input type="text" id="rec" placeholder="Recipient">
+        <input type="number" id="amt" placeholder="Amount">
+        <button onclick="trade()">Execute Transaction</button>
+    </div>
+
+    <div class="card">
+        <h3>Live Market Feed</h3>
+        <div id="feed">Syncing with network...</div>
+    </div>
+
+    <script>
+        async function updateUI() {
+            const bRes = await fetch('/balance/Master_Developer');
+            const bData = await bRes.json();
+            document.getElementById('bal').innerText = bData.total_balance + " Units";
+
+            const cRes = await fetch('/chain');
+            const cData = await cRes.json();
+            const feedDiv = document.getElementById('feed');
+            feedDiv.innerHTML = ''; 
+            cData.chain.forEach(block => {
+                block.transactions.forEach(tx => {
+                    const div = document.createElement('div');
+                    div.style.borderBottom = "1px solid #333";
+                    div.innerHTML = `<b>${tx.sender}</b> → <b>${tx.recipient}</b> | ${tx.amount} U`;
+                    feedDiv.prepend(div);
+                });
+            });
+        }
+
+        async function addNode() {
+            const ip = document.getElementById('nodeIp').value;
+            await fetch('/nodes/register', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({node: ip})
+            });
+            alert("Node Connected!");
+        }
+
+        async function syncChain() {
+            const res = await fetch('/nodes/resolve');
+            const data = await res.json();
+            alert(data.message);
+            updateUI();
+        }
+
+        async function trade() {
+            const recipient = document.getElementById('rec').value;
+            const amount = document.getElementById('amt').value;
+            await fetch('/transactions/new', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({sender: "Master_Developer", recipient: recipient, amount: amount})
+            });
+            updateUI();
+        }
+
+        updateUI();
+        setInterval(updateUI, 5000);
+    </script>
+</body>
+</html>

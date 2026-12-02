@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX GLOBAL DASHBOARD</title>
+    <style>
+        body { background-color: #0d0d0d; color: #e6b800; font-family: 'Courier New', Courier, monospace; text-align: center; padding: 20px; }
+        .dashboard { border: 3px solid #e6b800; border-radius: 15px; padding: 30px; display: inline-block; box-shadow: 0 0 25px #e6b800; max-width: 90%; }
+        h1 { font-size: 2em; text-transform: uppercase; letter-spacing: 5px; margin-bottom: 5px; }
+        .stat { font-size: 1.2em; margin: 15px 0; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .hash { font-size: 0.7em; color: #888; word-break: break-all; margin: 10px auto; max-width: 300px; }
+        .status { color: #00ff00; font-weight: bold; }
+        button { background: #e6b800; color: black; padding: 15px 30px; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; font-size: 1em; transition: 0.3s; }
+        button:hover { background: #fff; box-shadow: 0 0 15px #fff; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <h1>🌍 APEX GLOBAL</h1>
+        <p style="letter-spacing: 2px;">THE FUTURE EMPIRE</p>
+        <hr color="#e6b800">
+        
+        <div class="stat">NETWORK: <span class="status">ONLINE</span></div>
+        <div class="stat">TOTAL BLOCKS: {{ length }}</div>
+        
+        <div class="stat">LATEST HASH:</div>
+        <div class="hash">{{ last_hash }}</div>
+
+        <!-- THE MINING POWER BUTTON -->
+        <form action="/mine" method="post">
+            <button type="submit">⛏️ MINE NEW BLOCK</button>
+        </form>
+        
+        <p style="margin-top: 30px; font-size: 0.6em; opacity: 0.5;">SECURED BY APEX CRYPTOGRAPHY</p>
+    </div>
+</body>
+</html>

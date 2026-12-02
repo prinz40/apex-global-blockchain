@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Apex Global Empire</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; }
+        nav { background: #1a1a1a; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 14px; text-transform: uppercase; }
+        .container { padding: 60px 20px; max-width: 500px; margin: 40px auto; background: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        .btn { background: #007bff; color: white; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        footer { text-align: center; padding: 40px; color: #888; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" style="font-weight: bold; font-size: 20px;">Apex Global Empire</a>
+        <div><a href="/">Home</a> <a href="/services">Services</a> <a href="/about">About</a> <a href="/contact">Contact</a></div>
+    </nav>
+    <div class="container">
+        <h2 style="text-align: center;">Get In Touch</h2>
+        <form action="/contact" method="POST">
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" name="name" required placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea name="message" rows="5" required placeholder="How can we help?"></textarea>
+            </div>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </div>
+    <footer>&copy; 2026 Apex Global Empire. All Rights Reserved.</footer>
+</body>
+</html>

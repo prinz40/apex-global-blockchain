@@ -1,5 +1,5 @@
 from flask import Flask, render_template, redirect, url_for
-from blockchain import Blockchain
+from network import Blockchain
 
 app = Flask(__name__)
 blockchain = Blockchain()
@@ -16,7 +16,9 @@ TOKEN_INFO = {
 
 @app.route('/')
 def home():
-    return render_template('index.html')
+    return render_template('index.html',
+                           length=len(blockchain.chain),
+                           last_hash=blockchain.chain[-1]['hash'])
 
 @app.route('/ledger')
 def display_ledger():
@@ -24,17 +26,28 @@ def display_ledger():
 
 @app.route('/tokenomics')
 def tokenomics():
-    # This renders the new Tokenomics/Wealth page
     return render_template('tokenomics.html', info=TOKEN_INFO)
 
-@app.route('/mine_block')
+@app.route('/services')
+def services():
+    return render_template('services.html')
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+@app.route('/contact')
+def contact():
+    return render_template('contact.html')
+
+@app.route('/mine_block', methods=['GET', 'POST'])
 def mine_block():
-    previous_block = blockchain.get_previous_block()
-    previous_proof = previous_block['proof']
-    proof = previous_proof + 1
-    previous_hash = blockchain.hash(previous_block)
-    blockchain.create_block(proof, previous_hash)
+    previous_block = blockchain.chain[-1]
+    proof = blockchain.proof_of_work(previous_block['proof'])
+    reward_tx = [{'sender': 'SYSTEM', 'recipient': 'MASTER_DEV', 'amount': 50}]
+    blockchain.create_block(proof, previous_block['hash'], reward_tx)
     return redirect(url_for('display_ledger'))
 
 if __name__ == '__main__':
-    app.run()
+    print("🚀 APEX GLOBAL Full Web App starting...")
+    app.run(host='0.0.0.0', port=5000)
